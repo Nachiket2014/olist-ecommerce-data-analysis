@@ -53,7 +53,8 @@ GROUP BY customer_type;
 SELECT
     COALESCE(
         ct.product_category_name_english,
-        p.product_category_name
+        p.product_category_name,
+        'Unclassified'
     ) AS category_name,
     ROUND(SUM(oi.price), 2) AS total_revenue
 FROM order_items oi
@@ -76,7 +77,8 @@ LIMIT 10;
 SELECT
     COALESCE(
         ct.product_category_name_english,
-        p.product_category_name
+        p.product_category_name,
+        'Unclassified'
     ) AS category_name,
     COUNT(*) AS total_items_sold
 FROM order_items oi
@@ -100,7 +102,8 @@ SELECT
     oi.product_id,
     COALESCE(
         ct.product_category_name_english,
-        p.product_category_name
+        p.product_category_name,
+        'Unclassified'
     ) AS category_name,
     COUNT(*) AS items_sold,
     ROUND(SUM(oi.price), 2) AS total_revenue

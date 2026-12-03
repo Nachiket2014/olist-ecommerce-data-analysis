@@ -8,7 +8,7 @@ USE olist_ecommerce;
 SELECT
     COUNT(DISTINCT o.order_id) AS total_delivered_orders,
     COUNT(*) AS total_items_sold,
-    ROUND(SUM(oi.price), 2) AS total_revenue,
+    ROUND(SUM(oi.price), 2) AS total_product_revenue,
     ROUND(AVG(oi.price), 2) AS average_item_price,
     ROUND(
         SUM(oi.price) / COUNT(DISTINCT o.order_id), 2
@@ -31,6 +31,7 @@ FROM orders o
 JOIN order_items oi
     ON o.order_id = oi.order_id
 WHERE o.order_status = 'delivered'
+  AND o.order_purchase_timestamp IS NOT NULL
 GROUP BY DATE_FORMAT(o.order_purchase_timestamp, '%Y-%m')
 ORDER BY sales_month;
 
@@ -44,7 +45,7 @@ SELECT
     COUNT(*) AS total_orders,
     ROUND(
         COUNT(*) * 100.0 / (SELECT COUNT(*) FROM orders), 2
-    ) AS percentage
+    ) AS order_percentage
 FROM orders
 GROUP BY order_status
 ORDER BY total_orders DESC;
@@ -65,5 +66,6 @@ FROM orders o
 JOIN order_items oi
     ON o.order_id = oi.order_id
 WHERE o.order_status = 'delivered'
+  AND o.order_purchase_timestamp IS NOT NULL
 GROUP BY YEAR(o.order_purchase_timestamp)
 ORDER BY order_year;
